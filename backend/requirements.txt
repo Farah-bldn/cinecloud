@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+requests
+python-dotenv
+psycopg2-binary
+passlib
+bcrypt==3.2.0
+PyJWT
+aiokafka
+redis

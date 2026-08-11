@@ -1,0 +1,18 @@
+# Dépendances et builds
+node_modules/
+dist/
+build/
+
+# Environnements virtuels et Python
+venv/
+backend/venv/
+__pycache__/
+*.pyc
+
+# Secrets et variables d'environnement
+.env
+backend/.env
+frontend/.env
+
+# Divers
+.DS_Store

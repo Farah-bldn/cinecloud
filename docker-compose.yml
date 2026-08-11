@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:15
+    container_name: postgres-db
+    environment:
+      POSTGRES_USER: monuser
+      POSTGRES_PASSWORD: monmdp
+      POSTGRES_DB: cinecloud
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  zookeeper:
+    image: wurstmeister/zookeeper:latest
+    container_name: zookeeper
+    ports:
+      - "2181:2181"
+
+  kafka:
+    image: wurstmeister/kafka:latest
+    container_name: kafka
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_ADVERTISED_HOST_NAME: 127.0.0.1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_CREATE_TOPICS: "movie_logs:1:1"
+    depends_on:
+      - zookeeper
+
+  backend:
+    build: ./backend
+    container_name: backend-api
+    depends_on:
+      - db
+      - kafka
+    network_mode: "host" 
+    environment:
+      - TMDB_TOKEN=${TMDB_TOKEN}
+      - KAFKA_BOOTSTRAP_SERVERS=localhost:9092
+
+  frontend:
+    build: ./frontend
+    container_name: frontend-web
+    depends_on:
+      - backend
+    network_mode: "host"
+
+volumes:
+  postgres_data:

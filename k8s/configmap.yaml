@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cinecloud-config
+data:
+  TMDB_BASE_URL: "https://api.themoviedb.org/3"
+  TMDB_IMG_BASE_URL: "https://image.tmdb.org/t/p/w500"

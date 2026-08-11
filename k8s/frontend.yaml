@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+      - name: frontend
+        image: opscii-frontend:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 5173
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-service
+spec:
+  type: NodePort # Permet d'accéder au site depuis l'extérieur du cluster
+  selector:
+    app: frontend
+  ports:
+  - port: 5173
+    targetPort: 5173
+    nodePort: 30001 # Ton site sera accessible sur le port 30001 de ta VM
