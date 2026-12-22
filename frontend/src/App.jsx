@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 
+// URL de l'API : configurable via VITE_API_URL (Codespaces, docker compose...).
+// Par défaut : l'IP Minikube utilisée par le déploiement Kubernetes.
+const API_URL = import.meta.env.VITE_API_URL || "http://192.168.49.2:30002"
+
 // --- DICTIONNAIRE DE TRADUCTION ---
 const t = {
   fr: {
@@ -131,7 +135,7 @@ function App() {
 
   const fetchGenres = async () => {
     try {
-      const response = await fetch("http://192.168.49.2:30002/genres")
+      const response = await fetch(`${API_URL}/genres`)
       const data = await response.json()
       setGenres(data)
     } catch (error) {
@@ -143,7 +147,7 @@ function App() {
     e.preventDefault()
     const endpoint = isLoginMode ? "/login" : "/register"
     try {
-      const response = await fetch(`http://192.168.49.2:30002${endpoint}`, {
+      const response = await fetch(`${API_URL}${endpoint}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(authData)
@@ -195,7 +199,7 @@ function App() {
 
   const fetchMovies = async (page = 1, genreId = selectedGenre) => {
     try {
-      let url = `http://192.168.49.2:30002/movies?limit=12&page=${page}`
+      let url = `${API_URL}/movies?limit=12&page=${page}`
       if (genreId) url += `&genre=${genreId}`
       
       const response = await fetch(url)
@@ -224,7 +228,7 @@ function App() {
 
   const fetchFavorites = async () => {
     try {
-      const response = await fetch("http://192.168.49.2:30002/favorites", {
+      const response = await fetch(`${API_URL}/favorites`, {
         headers: { "Authorization": `Bearer ${token}` }
       })
       const data = await response.json()
@@ -238,7 +242,7 @@ function App() {
 
   const addToFavorites = async (movie) => {
     try {
-      const response = await fetch("http://192.168.49.2:30002/favorites", {
+      const response = await fetch(`${API_URL}/favorites`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
@@ -260,7 +264,7 @@ function App() {
 
   const removeFromFavorites = async (tmdb_id) => {
     try {
-      const response = await fetch(`http://192.168.49.2:30002/favorites/${tmdb_id}`, {
+      const response = await fetch(`${API_URL}/favorites/${tmdb_id}`, {
         method: "DELETE",
         headers: { "Authorization": `Bearer ${token}` }
       })
@@ -280,7 +284,7 @@ function App() {
     if (e) e.preventDefault()
     if (!query) return fetchMovies(1, selectedGenre)
     try {
-      const response = await fetch(`http://192.168.49.2:30002/search?q=${query}&page=${page}`)
+      const response = await fetch(`${API_URL}/search?q=${query}&page=${page}`)
       const data = await response.json()
       
       if (page === 1) {
@@ -309,12 +313,12 @@ function App() {
 
   const viewMovieDetails = async (movie_id) => {
     try {
-      const resDetails = await fetch(`http://192.168.49.2:30002/movies/${movie_id}`)
+      const resDetails = await fetch(`${API_URL}/movies/${movie_id}`)
       const dataDetails = await resDetails.json()
       setSelectedMovie(dataDetails)
       window.scrollTo({ top: 0, behavior: 'smooth' })
 
-      const resSimilar = await fetch(`http://192.168.49.2:30002/movies/${movie_id}/similar`)
+      const resSimilar = await fetch(`${API_URL}/movies/${movie_id}/similar`)
       const dataSimilar = await resSimilar.json()
       setSimilarMovies(dataSimilar)
     } catch (error) {

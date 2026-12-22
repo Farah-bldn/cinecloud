@@ -72,6 +72,20 @@ chmod +x run.sh
 ```
 ---
 
+### 4. Alternative : tout lancer dans GitHub Codespaces (rien à installer)
+
+1. Créez un secret `TMDB_TOKEN` dans *GitHub > Settings > Codespaces > Secrets* (avec accès à ce dépôt).
+2. Sur la page du dépôt : **Code > Codespaces > Create codespace on main**.
+3. Dans le terminal du Codespace :
+   ```bash
+   bash .devcontainer/start.sh
+   ```
+4. Onglet **Ports** : passez le port `8000` en *Public*, puis ouvrez le port `5173`.
+
+Cette variante utilise `docker-compose.yml` (PostgreSQL, Kafka, Redis, API, frontend) et non Kubernetes.
+
+---
+
 ## 🛑 Arrêt et Nettoyage
 
 Pour arrêter l'application et libérer les ressources du cluster, vous pouvez utiliser les commandes suivantes :

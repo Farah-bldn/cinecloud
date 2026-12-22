@@ -1,0 +1,20 @@
+{
+  "name": "Ciné-Cloud (Codespaces)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": {
+    "cpus": 4
+  },
+  "secrets": {
+    "TMDB_TOKEN": {
+      "description": "Jeton d'accès API TMDB (themoviedb.org > Paramètres > API)"
+    }
+  },
+  "forwardPorts": [5173, 8000],
+  "portsAttributes": {
+    "5173": { "label": "Frontend (React)", "onAutoForward": "notify" },
+    "8000": { "label": "API (FastAPI)", "onAutoForward": "notify" }
+  }
+}

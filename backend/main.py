@@ -96,7 +96,7 @@ except Exception as e:
 
 # --- CONNEXION REDIS (CACHE) ---
 try:
-    redis_client = redis.Redis(host="redis", port=6379, db=0, decode_responses=True)
+    redis_client = redis.Redis(host=os.getenv("REDIS_HOST", "redis"), port=6379, db=0, decode_responses=True)
     redis_client.ping()
     print("✅ Redis connecté !")
 except Exception as e:
