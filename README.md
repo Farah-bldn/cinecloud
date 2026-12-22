@@ -100,3 +100,30 @@ Une fois le déploiement terminé et les Pods en état **Running**, l'applicatio
 ## 👥 Auteurs
 * **Farah Belaidouni**
 * **Nehir Yuksekkaya**
+
+
+---
+
+## English summary
+
+**Ciné-Cloud** is a bilingual (FR/EN) film catalogue platform built as a complete micro-services architecture, from raw data to orchestrated deployment on Kubernetes.
+
+- Real-time film catalogue powered by the **TMDB API**
+- **Redis** cache-aside strategy for instant searches
+- Authentication and persistent favourites in **PostgreSQL**
+- Asynchronous user-activity logging with **Apache Kafka**
+- Dark mode, "Load More" pagination, back-to-top button, dynamic FR/EN interface
+
+### Architecture
+
+| Layer | Technology |
+|---|---|
+| Frontend | React (Vite) + CSS3 |
+| Backend | FastAPI (Python 3.11) |
+| Database | PostgreSQL |
+| Cache | Redis (cache-aside) |
+| Events | Apache Kafka |
+| Infrastructure | Docker & Kubernetes (Minikube) |
+| CI/CD | GitLab CI with Kaniko |
+
+**Authors:** Farah Belaidouni & Nehir Yuksekkaya
